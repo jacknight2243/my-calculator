@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mobile Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      font-size: 1.4em;
+      background: #000;
+    }
+    .tab {
+      margin: 0 25px;
+      color: #888;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: white;
+      font-weight: bold;
+    }
+    .content {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+    .content.active {
+      display: flex;
+    }
+    .display {
+      width: 90%;
+      background: black;
+      color: white;
+      font-size: 2.5em;
+      text-align: right;
+      padding: 20px 10px;
+      border-radius: 10px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 90%;
+    }
+    button {
+      font-size: 1.6em;
+      padding: 18px 0;
+      border: none;
+      border-radius: 15px;
+      background: #222;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:active {
+      background: #333;
+    }
+    .orange { background: orange; color: white; }
+    .gray { color: orange; }
+    .converter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 20px;
+      text-align: center;
+    }
+    .converter-grid div {
+      background: #111;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('calc')">Calculator</div>
+    <div class="tab" onclick="showTab('conv')">Converter</div>
+  </div>
+
+  <div id="calc" class="content active">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button class="gray" onclick="clearDisplay()">AC</button>
+      <button class="gray" onclick="backspace()">⌫</button>
+      <button class="gray" onclick="append('%')">%</button>
+      <button class="gray" onclick="append('/')">÷</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="gray" onclick="append('*')">×</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="gray" onclick="append('-')">−</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="gray" onclick="append('+')">+</button>
+
+      <button class="gray" onclick="toggleSign()">±</button>
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="orange" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <div id="conv" class="content">
+    <div class="converter-grid">
+      <div>Currency</div>
+      <div>Length</div>
+      <div>Mass</div>
+      <div>Area</div>
+      <div>Time</div>
+      <div>Finance</div>
+      <div>Data</div>
+      <div>Date</div>
+      <div>Discount</div>
+      <div>Volume</div>
+      <div>Numeral</div>
+      <div>Speed</div>
+      <div>Temp</div>
+      <div>BMI</div>
+      <div>GST</div>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function append(val) {
+      if (display.innerText === "0" || display.innerText === "Error") {
+        display.innerText = val;
+      } else {
+        display.innerText += val;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = "0";
+    }
+
+    function backspace() {
+      const current = display.innerText;
+      display.innerText = current.length > 1 ? current.slice(0, -1) : "0";
+    }
+
+    function toggleSign() {
+      try {
+        let value = parseFloat(display.innerText);
+        display.innerText = (value * -1).toString();
+      } catch {
+        display.innerText = "Error";
+      }
+    }
+
+    function calculate() {
+      try {
+        let result = eval(display.innerText.replace(/×/g, '*').replace(/÷/g, '/'));
+        display.innerText = result;
+      } catch {
+        display.innerText = "Error";
+      }
+    }
+
+    function showTab(id) {
+      document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      const activeTab = [...document.querySelectorAll('.tab')].find(t => t.innerText.toLowerCase().includes(id));
+      if (activeTab) activeTab.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
